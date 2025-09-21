@@ -1,0 +1,45 @@
+---
+"/path/to/app/controllers/users_controller.rb":
+  5:
+  - &1
+    :description: returns all users by default
+    :full_description: 'UsersController GET #index returns all users by default'
+    :file_path: "./spec/controllers/users_controller_spec.rb"
+    :line_number: 17
+    :scoped_id: '1:1:2'
+    :type: :controller
+    :example_ref: 2352212195802782892
+  - &2
+    :description: searches users by name
+    :full_description: 'UsersController GET #index searches users by name'
+    :file_path: "./spec/controllers/users_controller_spec.rb"
+    :line_number: 30
+    :scoped_id: '1:1:4'
+    :type: :controller
+    :example_ref: -3926695266393928376
+  6:
+  - *1
+  - *2
+  7:
+  - *1
+  - *2
+  8:
+  - *1
+  - *2
+  10:
+  - *1
+  - *2
+  67:
+  - *1
+  - *2
+  - &3
+    :description: returns error for short search term
+    :full_description: 'UsersController GET #index returns error for short search
+      term'
+    :file_path: "./spec/controllers/users_controller_spec.rb"
+    :line_number: 37
+    :scoped_id: '1:1:5'
+    :type: :controller
+    :example_ref: 3782809900316006706
+  68:
+  - *3

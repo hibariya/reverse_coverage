@@ -47,6 +47,22 @@ module ReverseCoverage
       reset_last_state
     end
 
+    def load_results(file_names: ['reverse_coverage.yml'])
+      @coverage_matrix = {}
+      file_names.each do |file_name|
+        path = File.join(output_path, file_name)
+        data = YAML.load_file(path, aliases: true)
+
+        data.each do |file_path, file_data|
+          file_data.each do |line_index, examples|
+            examples.each do |example|
+              save_changes coverage_matrix, example, file_path: file_path, line_index: line_index
+            end
+          end
+        end
+      end
+    end
+
     def save_results(file_name: 'reverse_coverage.yml')
       result_and_stop_coverage
       path = File.join(output_path, file_name)
@@ -63,8 +79,8 @@ module ReverseCoverage
     end
 
     class << self
-      def method_missing(method, *args, &block)
-        instance.respond_to?(method) ? instance.send(method, *args, &block) : super
+      def method_missing(method, *args, **opts, &block)
+        instance.respond_to?(method) ? instance.send(method, *args, **opts, &block) : super
       end
 
       def respond_to_missing?(method, include_private = false)

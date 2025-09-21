@@ -91,4 +91,20 @@ RSpec.describe ReverseCoverage do
       expect(reverse_coverage.coverage_matrix).to be_empty
     end
   end
+
+  describe '#load_results' do
+    it do
+      fixture_dir = "#{__dir__}/../fixtures/multiple_results"
+      files = Dir.glob("#{fixture_dir}/*.yml")
+      files.each do |file|
+        FileUtils.cp file, reverse_coverage.output_path
+      end
+
+      reverse_coverage.load_results file_names: files.map { File.basename(it) }
+      file_path = reverse_coverage.coverage_matrix['/path/to/app/controllers/users_controller.rb']
+      expect(file_path[5].map {|example| example[:line_number] }).to eq([12, 23, 17, 30])
+      expect(file_path[6].map {|example| example[:line_number] }).to eq([12, 23, 17, 30])
+      expect(file_path[67].map {|example| example[:line_number] }).to eq([12, 23, 17, 30, 37])
+    end
+  end
 end
